@@ -2,12 +2,12 @@
 
 ## 목차
 
-1. [`java.time.Year`](Year.md)
-2. [`java.time.Month`](Month.md)
-3. [`java.time.YearMonth`](YearMonth.md)
-4. [`java.time.MonthDay`](MonthDay.md)
-5. [`java.time.LocalDate`](LocalDate.md)
-6. [`java.time.LocalTime`](LocalTime.md)
-7. [`java.time.LocalDateTime`](LocalDateTime.md)
-8. [`java.time.Period`](Period.md)
-9. [`java.time.Duration`](Duration.md)
+1. [`java.time.Year`](https://github.com/HarryJhin/java-time-extensions/wiki/Year)
+2. [`java.time.Month`](https://github.com/HarryJhin/java-time-extensions/wiki/Month)
+3. [`java.time.YearMonth`](https://github.com/HarryJhin/java-time-extensions/wiki/YearMonth)
+4. [`java.time.MonthDay`](https://github.com/HarryJhin/java-time-extensions/wiki/MonthDay)
+5. [`java.time.LocalDate`](https://github.com/HarryJhin/java-time-extensions/wiki/LocalDate)
+6. [`java.time.LocalTime`](https://github.com/HarryJhin/java-time-extensions/wiki/LocalTime)
+7. [`java.time.LocalDateTime`](https://github.com/HarryJhin/java-time-extensions/wiki/LocalDateTime)
+8. [`java.time.Period`](https://github.com/HarryJhin/java-time-extensions/wiki/Period)
+9. [`java.time.Duration`](https://github.com/HarryJhin/java-time-extensions/wiki/Duration)
