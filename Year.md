@@ -1,6 +1,6 @@
-# java.time.Year 가이드
+`java.time.Year` 클래스는 연도를 표현합니다.
 
-java.time.Year 클래스는 연도를 표현합니다.
+이 페이지에서는 `java-time-extensions`에서 제공하는 `Year` 클래스의 확장 기능에 대해 설명합니다.
 
 ## instance 생성
 
