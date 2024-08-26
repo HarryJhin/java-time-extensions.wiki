@@ -1,4 +1,4 @@
-`java.time.YearMonth` 클래스는 `Year`와 `Month`를 결합하여 연도와 월을 나타내는 클래스입니다.
+`java.time.YearMonth` 클래스는 연도와 월을 나타내는 클래스입니다.
 
 이 페이지에서는 `java-time-extensios`에서 제공하는 `YearMonth` 클래스의 확장 기능에 대해 설명합니다.
 

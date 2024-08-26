@@ -1,4 +1,6 @@
-`java.time.Month` 확장 기능에 대한 설명입니다.
+`java.time.Month` 클래스는 월을 나타내는 클래스입니다.
+
+이 페이지에서는 `java-time-extensions`에서 제공하는 `Month` 클래스의 확장 기능에 대해 설명합니다.
 
 ## instance 생성
 

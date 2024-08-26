@@ -1,6 +1,6 @@
 `java.time.LocalDate` 클래스는 연(Year), 월(Month), 일(Day)을 표현하는 클래스입니다.
 
-이 페이지에서는 `java-time-extensios`에서 제공하는 `LocalDate` 클래스의 확장 기능에 대해 설명합니다.
+이 페이지에서는 `java-time-extensions`에서 제공하는 `LocalDate` 클래스의 확장 기능에 대해 설명합니다.
 
 ## instance 생성
 
