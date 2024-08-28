@@ -380,15 +380,14 @@ val dateTime: LocalDateTime = "2024-01-01T12:00:00".toLocalDateTime()
 val dayOfWeek: DayOfWeek = dateTime.toDayOfWeek() // TUESDAY
 ```
 
-## 5. 중위 함수 at
+## 5. 중위 함수
 
-`LocalDateTime` 인스턴스를 `at` 중위 함수를 사용하여 다른 `java.time` 클래스로 변환할 수 있습니다.
-
-지원하는 `at` 중위 함수는 다음과 같습니다:
+`LocalDateTime` 인스턴스에서 지원하는 중위 함수는 다음과 같습니다:
 
 - [`LocalDateTime.at(ZoneOffset): OffsetDateTime`](#51-localdatetimeatzoneoffset-offsetdatetime)
 - [`LocalDateTime.at(ZoneId): ZonedDateTime`](#52-localdatetimeatzoneid-zoneddatetime)
 - [`LocalDateTime.at(String): ZonedDateTime`](#53-localdatetimeatstring-zoneddatetime)
+- [`LocalDateTime.between(LocalDateTime): Duration`](#54-localdatetimebetweenlocaldatetime-duration)
 
 ### 5.1 LocalDateTime.at(ZoneOffset): OffsetDateTime
 
@@ -433,4 +432,55 @@ import java.time.ZonedDateTime
 
 val dateTime: LocalDateTime = "2024-01-01T12:00:00".toLocalDateTime()
 val zonedDateTime: ZonedDateTime = dateTime at "Asia/Seoul" // 2024-01-01T12:00+09:00[Asia/Seoul]
+```
+
+### 5.4 LocalDateTime.between(LocalDateTime): Duration
+
+두 `LocalDateTime` 인스턴스 사이의 차이를 `Duration`으로 계산하려면 `between` 중위 함수를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.between
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import java.time.LocalDateTime
+import java.time.Duration
+
+val startDateTIme: LocalDateTime = "2024-01-01T12:00:00".toLocalDateTime()
+val endDateTIme: LocalDateTime = "2024-01-02T13:00:00".toLocalDateTime()
+
+val duration: Duration = startDateTIme between endDateTIme // PT25H
+```
+
+## 6. LocalDateTime to String
+
+`LocalDateTime` 인스턴스를 `String`으로 변환합니다. 지원하는 확장 함수는 다음과 같습니다:
+
+- [`LocalDateTime.toString(String)`](#61-localdatetimetostringstring)
+- [`LocalDateTime.toString(DateTimeFormatter)`](#62-localdatetimetostringdatetimeformatter)
+
+### 6.1 LocalDateTime.toString(String)
+
+`LocalDateTime` 인스턴스를 지정한 형식의 `String`으로 변환하려면 `toString` 확장 함수를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toString
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import java.time.LocalDateTime
+
+val dateTime: LocalDateTime = "2024-01-01T12:00:00".toLocalDateTime()
+val str: String = dateTime.toString("yyyyMMdd HH:mm:ss") // 20240101 12:00:00
+```
+
+### 6.2 LocalDateTime.toString(DateTimeFormatter)
+
+`LocalDateTime` 인스턴스를 `DateTimeFormatter`로 변환하려면 `toString` 확장 함수를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toString
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+
+val dateTime: LocalDateTime = "2024-01-01T12:00:00".toLocalDateTime()
+val formatter: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss")
+val str: String = dateTime.toString(formatter) // 2024/01/01 12:00:00
 ```
