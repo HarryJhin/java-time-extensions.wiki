@@ -2,14 +2,19 @@
 
 이 페이지에서는 `java-time-extensions` 라이브러리에서 어떻게 확장 프로퍼티, 확장 함수, 중위 함수를 사용할 수 있는지 설명합니다.
 
-### 1. instance 생성
+## 1. instance 생성
 
 `LocalDateTIme` 인스턴스를 생성하는 방법은 다음과 같습니다:
 
-- [`Long.toLocalDateTime()`](#11-long-to-localdatetime)
-- [`String.toLocalDateTime()`](#12-string-to-localdatetime)
+- [`Long.toLocalDateTime()`](#11-longtolocaldatetime)
+- [`String.toLocalDateTime()`](#12-stringtolocaldatetime)
+- [`String.toLocalDateTimeOrNull()`](#13-stringtolocaldatetimeornull)
+- [`String.toLocalDateTime(String)`](#14-stringtolocaldatetimestring)
+- [`String.toLocalDateTimeOrNull(String)`](#15-stringtolocaldatetimeornullstring)
+- [`String.toLocalDateTime(DateTimeFormatter)`](#16-stringtolocaldatetimedatetimeformatter)
+- [`String.toLocalDateTimeOrNull(DateTimeFormatter)`](#17-stringtolocaldatetimeornulldatetimeformatter)
 
-#### 1.1 Long to LocalDateTime
+### 1.1 Long.toLocalDateTime()
 
 `Long`을 `LocalDateTime`으로 변환하려면 `toLocalDateTime()` 확장 함수를 사용하십시오.
 
@@ -22,11 +27,9 @@ val dateTime: LocalDateTime = System.currentTimeMillis().toLocalDateTime()
 
 `Long` 값은 반드시 Unix Epoch Time(1970-01-01T00:00:00Z) 이후의 시간(밀리초 단위)을 나타내야 합니다.
 
-#### 1.2 String to LocalDateTime
+### 1.2 String.toLocalDateTime()
 
 `String`을 `LocalDateTime`으로 변환하려면 `toLocalDateTime()` 확장 함수를 사용하십시오.
-
-##### 1.2.1 String.toLocalDateTime()
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.toLocalDateTime
@@ -35,25 +38,31 @@ import java.time.LocalDateTime
 val dateTime: LocalDateTime = "2024-01-01T12:00:00".toLocalDateTime()
 ```
 
-`String` 값은 반드시 `yyyy-MM-dd'T'HH:mm:ss` 형식을 따라야 합니다.
+`String` 값은 반드시 `yyyy-MM-dd'T'HH:mm:ss` 형식을 따라야 합니다. 그렇지 않으면 `DateTimeParseException`이 발생합니다.
 
-만약 `String`이 올바른 형식이 아니라면 `DateTimeParseException`이 발생합니다.
+예외를 던지는 대신 `null`을 반환하려면
+[`toLocalDateTimeOrNull()`](#13-stringtolocaldatetimeornull) 확장 함수를 사용하십시오.
 
-예외를 던지는 대신 `null`을 반환하려면 `toLocalDateTimeOrNull()` 확장 함수를 사용하십시오.
+### 1.3 String.toLocalDateTimeOrNull()
 
-##### 1.2.2 String.toLocalDateTimeOrNull()
+`String`을 `LocalDateTime`으로 변환하면서
+예외가 발생할 경우 `null`을 반환하려면 `toLocalDateTimeOrNull()` 확장 함수를 사용하십시오.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.toLocalDateTimeOrNull
 import java.time.LocalDateTime
 
-val dateTime: LocalDateTime? = "2024-01-01-01".toLocalDateTimeOrNull()
+val dateTime: LocalDateTime? = "2024-01-01-01".toLocalDateTimeOrNull() // null
 ```
 
-만약 `String`이 일반적인 `yyyy-MM-dd'T'HH:mm:ss` 형식이 아니라면 `toLocalDateTime(String)` 또는 `toLocalDateTime(DateTimeFormatter)` 확장
-함수를 사용하십시오.
+만약 `String`이 일반적인 `yyyy-MM-dd'T'HH:mm:ss` 형식이 아니라면 `null`을 반환합니다.
 
-##### 1.2.3 String.toLocalDateTime(String)
+`null`을 반환하는 대신 형식을 지정하려면
+[`toLocalDateTime(String)`](#14-stringtolocaldatetimestring) 확장 함수를 사용하십시오.
+
+### 1.4 String.toLocalDateTime(String)
+
+`String`을 지정한 패턴을 사용하여 `LocalDateTime`으로 변환하려면 `toLocalDateTime(String)` 확장 함수를 사용하십시오.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.toLocalDateTime
@@ -62,7 +71,31 @@ import java.time.LocalDateTime
 val dateTime: LocalDateTime = "24/01/01 12:00:00".toLocalDateTime("yy/MM/dd HH:mm:ss")
 ```
 
-##### 1.2.4 String.toLocalDateTime(DateTimeFormatter)
+`String` 값이 지정한 형식과 일치하지 않는 경우 `DateTimeParseException`이 발생합니다.
+
+예외를 던지는 대신 `null`을 반환하려면
+[`toLocalDateTimeOrNull(String)`](#15-stringtolocaldatetimeornullstring) 확장 함수를 사용하십시오.
+
+### 1.5 String.toLocalDateTimeOrNull(String)
+
+`String`을 지정한 패턴을 사용하여 `LocalDateTime`으로 변환하면서
+예외가 발생할 경우 `null`을 반환하려면 `toLocalDateTimeOrNull(String)` 확장 함수를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalDateTimeOrNull
+import java.time.LocalDateTime
+
+val dateTime: LocalDateTime? = "24/01/01 12:00:00".toLocalDateTimeOrNull("yy/MM/dd HH:mm:ss")
+```
+
+`String` 값이 지정한 형식과 일치하지 않는 경우 `null`을 반환합니다.
+
+형식을 지정할 때 `String` 대신 `DateTimeFormatter`를 사용하려면
+[`toLocalDateTime(DateTimeFormatter)`](#16-stringtolocaldatetimedatetimeformatter) 확장 함수를 사용하십시오.
+
+### 1.6 String.toLocalDateTime(DateTimeFormatter)
+
+`String`을 `DateTimeFormatter`를 사용하여 `LocalDateTime`으로 변환하려면 `toLocalDateTime(DateTimeFormatter)` 확장 함수를 사용하십시오.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.toLocalDateTime
@@ -73,20 +106,15 @@ val formatter: DateTimeFormatter = DateTimeFormatter.ofPattern("yy/MM/dd HH:mm:s
 val dateTime: LocalDateTime = "24/01/01 12:00:00".toLocalDateTime(formatter)
 ```
 
-만약 `String`이 지정한 형식과 일치하지 않는 경우 `DateTimeParseException`이 발생합니다.
+`String` 값이 지정한 형식이 아니라면 `DateTimeParseException`이 발생합니다.
 
-예외를 던지는 대신 `null`을 반환하려면 `toLocalDateTimeOrNull(String)` 또는 `toLocalDateTimeOrNull(DateTimeFormatter)` 확장 함수를 사용하십시오.
+예외를 던지는 대신 `null`을 반환하려면 [`toLocalDateTimeOrNull(DateTimeFormatter)`](#17-stringtolocaldatetimeornulldatetimeformatter)
+확장 함수를 사용하십시오.
 
-##### 1.2.5 String.toLocalDateTimeOrNull(String)
+### 1.7 String.toLocalDateTimeOrNull(DateTimeFormatter)
 
-```kotlin
-import io.github.harryjhin.java.time.extension.toLocalDateTimeOrNull
-import java.time.LocalDateTime
-
-val dateTime: LocalDateTime? = "24/01/01 12:00:00".toLocalDateTimeOrNull("yy/MM/dd HH:mm:ss")
-```
-
-##### 1.2.6 String.toLocalDateTimeOrNull(DateTimeFormatter)
+`String`을 `DateTimeFormatter`를 사용하여 `LocalDateTime`으로 변환하면서
+예외가 발생할 경우 `null`을 반환하려면 `toLocalDateTimeOrNull(DateTimeFormatter)` 확장 함수를 사용하십시오.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.toLocalDateTimeOrNull
