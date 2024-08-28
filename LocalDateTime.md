@@ -20,7 +20,7 @@ import java.time.LocalDateTime
 val dateTime: LocalDateTime = System.currentTimeMillis().toLocalDateTime()
 ```
 
-`Long` 값은 반드시 Unix Epoch Time(1970-01-01T00:00:00Z) 이후의 시간을 나타내야 합니다.
+`Long` 값은 반드시 Unix Epoch Time(1970-01-01T00:00:00Z) 이후의 시간(밀리초 단위)을 나타내야 합니다.
 
 #### 1.2 String to LocalDateTime
 
