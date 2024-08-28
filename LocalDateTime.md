@@ -267,7 +267,7 @@ val dateTime: LocalDateTime = "2024-01-01T12:34:56.123456789".toLocalDateTime("y
 val duration: Duration = dateTime.nanoseconds // PT0.123456789S
 ```
 
-## 연산
+## 3. 연산
 
 `LocalDateTime` 인스턴스에서 지원하는 연산자는 다음과 같습니다:
 
