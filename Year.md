@@ -189,9 +189,7 @@ val period: Period = year.years // P2024Y
 
 ## 3 연산
 
-`Year` 인스턴스 간의 연산을 수행할 수 있습니다.
-
-지원하는 연산자는 다음과 같습니다:
+`Year` 인스턴스에서 지원하는 연산은 다음과 같습니다:
 
 - [`Year.plus(TemporalAmount): Year`](#31-yearplustemporalamount-year)
 - [`Year.minus(TemporalAmount): Year`](#32-yearminustemporalamount-year)
@@ -224,9 +222,7 @@ year -= 1.years // 2023
 
 ## 4 중위 함수
 
-`Year` 인스턴스 간의 연산을 수행할 수 있습니다.
-
-지원하는 중위 함수는 다음과 같습니다:
+`Year` 인스턴스에서 지원하는 중위 함수는 다음과 같습니다:
 
 - [`Year.at(Month): YearMonth`](#41-yearatmonth-yearmonth)
 - [`Year.at(MonthDay): LocalDate`](#42-yearatmonthday-localdate)
