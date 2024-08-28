@@ -294,7 +294,7 @@ val period: Period = startDate between endDate // P9D
 
 ## 6. LocalDate to String
 
-`LocalDate` 인스턴스를 `String`으로 변환합니다. 지원하는 홛장 함수는 다음과 같습니다:
+`LocalDate` 인스턴스를 `String`으로 변환합니다. 지원하는 확장 함수는 다음과 같습니다:
 
 - [`LocalDate.toString(String)`](#61-localdatetostringstring)
 - [`LocalDate.toString(DateTimeFormatter)`](#62-localdatetostringdatetimeformatter)
