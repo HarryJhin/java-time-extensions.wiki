@@ -1,48 +1,83 @@
-`java.time.LocalTime` 클래스는 시간을 표현합니다.
+`java.time.LocalTime` 클래스는 시간을 표현하는 불변 클래스입니다.
 
-## instance 생성
+이 페이지에서는 `java-time-extensions` 라이브러리에서 어떻게 확장 프로퍼티, 확장 함수, 중위 함수를 사용할 수 있는지 설명합니다.
 
-### String to LocalTime
+## 1 instance 생성
+
+`LocalTime` 인스턴스를 생성하는 방법은 다음과 같습니다:
+
+- [`String.toLocalTime(): LocalTime`](#11-stringtolocaltime-localtime)
+- [`String.toLocalTimeOrNull(): LocalTime?`](#12-stringtolocaltimeornull-localtime)
+
+### 1.1 String.toLocalTime(): LocalTime
 
 `String`을 `LocalTime`으로 변환하려면 `toLocalTime()` 확장 함수를 사용하십시오.
-
-#### toLocalTime()
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.toLocalTime
 import java.time.LocalTime
 
 val time: LocalTime = "12:34:56".toLocalTime()
-println(time) // 12:34:56
 ```
 
-만약 `String`이 유효한 시간이 아닌 경우 `DateTimeParseException`이 발생합니다.
+`String` 값은 반드시 `HH:mm:ss` 형식이어야 합니다. 그렇지 않으면 `DateTimeParseException`이 발생합니다.
 
-예외를 던지지 않고 `null`을 반환하려면 `toLocalTimeOrNull()` 확장 함수를 사용하십시오.
+예외를 던지지 대신 `null`을 반환하려면
+[`toLocalTimeOrNull()`](#12-stringtolocaltimeornull-localtime) 확장 함수를 사용하십시오.
 
-#### toLocalTimeOrNull()
+### 1.2 String.toLocalTimeOrNull(): LocalTime?
+
+`String`을 `LocalTime`으로 변환하면서
+예외가 발생한 경우 `null`을 반환하려면 `toLocalTimeOrNull()` 확장 함수를 사용하십시오.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.toLocalTimeOrNull
 import java.time.LocalTime
 
-val time: LocalTime? = "0123456789".toLocalTimeOrNull()
-println(time) // null
+val time: LocalTime? = "0123456789".toLocalTimeOrNull() // null
 ```
 
-문자열이 일반적인 시간 형식 `HH:mm:ss`이 아닌 경우 `toLocalTime(String)` 또는 `toLocalTime(DateTimeFormatter)` 확장 함수를 사용하십시오.
+`String` 값이 `HH:mm:ss` 형식이 아니라면 `null`을 반환합니다.
 
-#### toLocalTime(String)
+`null`을 반환하는 대신 형식을 지정하려면
+[`toLocalTime(String)`](#13-stringtolocaltimestring-localtime) 확장 함수를 사용하십시오.
+
+### 1.3 String.toLocalTime(String): LocalTime
+
+`String`을 지정한 패턴을 사용하여 `LocalTime`으로 변환하려면 `toLocalTime(String)` 확장 함수를 사용하십시오.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.toLocalTime
 import java.time.LocalTime
 
 val time: LocalTime = "123456".toLocalTime("HHmmss")
-println(time) // 12:34:56
 ```
 
-#### toLocalTime(DateTimeFormatter)
+`String` 값이 지정한 형식이 아니라면 `DateTimeParseException`이 발생합니다.
+
+예외를 던지지 대신 `null`을 반환하려면
+[`toLocalTimeOrNull(String)`](#14-stringtolocaltimeornullstring-localtime) 확장 함수를 사용하십시오.
+
+### 1.4 String.toLocalTimeOrNull(String): LocalTime?
+
+`String`을 지정한 패턴을 사용하여 `LocalTime`으로 변환하면서
+예외가 발생한 경우 `null`을 반환하려면 `toLocalTimeOrNull(String)` 확장 함수를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalTimeOrNull
+import java.time.LocalTime
+
+val time: LocalTime? = "123456".toLocalTimeOrNull("HH:mm:ss") // null
+```
+
+`String` 값이 지정한 형식이 아니라면 `null`을 반환합니다.
+
+형식을 지정할 때 `String` 대신 `DateTimeFormatter`를 사용하려면
+[`toLocalTime(DateTimeFormatter)`](#15-stringtolocaltimedatetimeformatter-localtime) 확장 함수를 사용하십시오.
+
+### 1.5 String.toLocalTime(DateTimeFormatter): LocalTime
+
+`String`을 `DateTimeFormatter`를 사용하여 `LocalTime`으로 변환하려면 `toLocalTime(DateTimeFormatter)` 확장 함수를 사용하십시오.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.toLocalTime
@@ -51,24 +86,17 @@ import java.time.format.DateTimeFormatter
 
 val formatter: DateTimeFormatter = DateTimeFormatter.ofPattern("HHmmss")
 val time: LocalTime = "123456".toLocalTime(formatter)
-println(time) // 12:34:56
 ```
 
-만약 문자열이 지정한 형식과 일치하지 않는 경우 `DateTimeParseException`이 발생합니다.
+`String` 값이 지정한 형식과 일치하지 않는 경우 `DateTimeParseException`이 발생합니다.
 
-예외를 던지지 않고 `null`을 반환하려면 `toLocalTimeOrNull(String)` 또는 `toLocalTimeOrNull(DateTimeFormatter)` 확장 함수를 사용하십시오.
+예외를 던지지 대신 `null`을 반환하려면
+[`toLocalTimeOrNull(DateTimeFormatter)`](#16-stringtolocaltimeornulldatetimeformatter-localtime) 확장 함수를 사용하십시오.
 
-#### toLocalTimeOrNull(String)
+### 1.6 String.toLocalTimeOrNull(DateTimeFormatter): LocalTime?
 
-```kotlin
-import io.github.harryjhin.java.time.extension.toLocalTimeOrNull
-import java.time.LocalTime
-
-val time: LocalTime? = "123456".toLocalTimeOrNull("HH:mm:ss")
-println(time) // null
-```
-
-#### toLocalTimeOrNull(DateTimeFormatter)
+`String`을 `DateTimeFormatter`를 사용하여 `LocalTime`으로 변환하면서
+예외가 발생한 경우 `null`을 반환하려면 `toLocalTimeOrNull(DateTimeFormatter)` 확장 함수를 사용하십시오.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.toLocalTimeOrNull
@@ -76,102 +104,129 @@ import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
 val formatter: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss")
-val time: LocalTime? = "123456".toLocalTimeOrNull(formatter)
-println(time) // null
+val time: LocalTime? = "123456".toLocalTimeOrNull(formatter) // null
 ```
 
-## 연산
+`String` 값이 지정한 형식이 아니라면 `null`을 반환합니다.
 
-`LocalTime` 인스턴스에 대해 다음과 같은 연산을 수행할 수 있습니다:
+## 2 LocalTime to TemporalAmount
 
-- `+`
-- `-`
+`LocalTime` 인스턴스는 시간 정보만 가지고 있습니다. 따라서 시간은 `Duration`으로 변환할 수 있습니다.
 
-위 연산을 수행하기 위해 `TemporalAmount` 인스턴스가 필요하며, `LocalTime` 인스턴스를 `Duration`으로 변환할 수 있습니다.
+지원하는 확장 프로퍼티는 다음과 같습니다:
 
-### LocalTime to Duration
+- [`LocalTime.hours: Duration`](#21-localtimehours-duration)
+- [`LocalTime.minutes: Duration`](#22-localtimeminutes-duration)
+- [`LocalTime.seconds: Duration`](#23-localtimeseconds-duration)
+- [`LocalTime.milliseconds: Duration`](#24-localtimemilliseconds-duration)
+- [`LocalTime.microseconds: Duration`](#25-localtimemicroseconds-duration)
+- [`LocalTime.nanoseconds: Duration`](#26-localtimenanoseconds-duration)
 
-#### LocalTime.hours
+### 2.1 LocalTime.hours: Duration
 
-`LocalTime` 인스턴스에서 시간 정보를 가져오는 `hours` 확장 프로퍼티가 제공됩니다.
+`LocalTime` 인스턴스에서 시 값을 가져오려면 `hours` 확장 프로퍼티를 사용하십시오.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.hours
+import java.time.Duration
 import java.time.LocalTime
 
 val time: LocalTime = LocalTime.of(12, 34, 56, 123_456_789)
-val hours: Duration = time.hours
-println(hours) // PT12H
+val hours: Duration = time.hours // PT12H
 ```
 
-#### LocalTime.minutes
+### 2.2 LocalTime.minutes: Duration
 
-`LocalTime` 인스턴스에서 분 정보를 가져오는 `minutes` 확장 프로퍼티가 제공됩니다.
+`LocalTime` 인스턴스에서 분 값을 가져오려면 `minutes` 확장 프로퍼티를 사용하십시오.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.minutes
+import java.time.Duration
 import java.time.LocalTime
 
 val time: LocalTime = LocalTime.of(12, 34, 56, 123_456_789)
-val minutes: Duration = time.minutes
-println(minutes) // PT34M
+val minutes: Duration = time.minutes // PT34M
 ```
 
-#### LocalTime.seconds
+### 2.3 LocalTime.seconds: Duration
 
-`LocalTime` 인스턴스에서 초 정보를 가져오는 `seconds` 확장 프로퍼티가 제공됩니다.
+`LocalTime` 인스턴스에서 초 값을 가져오려면 `seconds` 확장 프로퍼티를 사용하십시오.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.seconds
+import java.time.Duration
 import java.time.LocalTime
 
 val time: LocalTime = LocalTime.of(12, 34, 56, 123_456_789)
-val seconds: Duration = time.seconds
-println(seconds) // PT56S
+val seconds: Duration = time.seconds // PT56S
 ```
 
-#### LocalTime.milliseconds
+### 2.4 LocalTime.milliseconds: Duration
 
-`LocalTime` 인스턴스에서 밀리초 정보를 가져오는 `milliseconds` 확장 프로퍼티가 제공됩니다.
+`LocalTime` 인스턴스에서 나노초 값을 밀리초 단위까지 가져오려면 `milliseconds` 확장 프로퍼티를 사용하십시오.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.milliseconds
+import java.time.Duration
 import java.time.LocalTime
 
 val time: LocalTime = LocalTime.of(12, 34, 56, 123_456_789)
-val milliseconds: Duration = time.milliseconds
-println(milliseconds) // PT0.123S
+val milliseconds: Duration = time.milliseconds // PT0.123S
 ```
 
-#### LocalTime.microseconds
+### 2.5 LocalTime.microseconds: Duration
 
-`LocalTime` 인스턴스에서 마이크로초 정보를 가져오는 `microseconds` 확장 프로퍼티가 제공됩니다.
+`LocalTime` 인스턴스에서 나노초 값을 마이크로초 단위까지 가져오려면 `microseconds` 확장 프로퍼티를 사용하십시오.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.microseconds
+import java.time.Duration
 import java.time.LocalTime
 
 val time: LocalTime = LocalTime.of(12, 34, 56, 123_456_789)
-val microseconds: Duration = time.microseconds
-println(microseconds) // PT0.123456S
+val microseconds: Duration = time.microseconds // PT0.123456S
 ```
 
-#### LocalTime.nanoseconds
+### 2.6 LocalTime.nanoseconds: Duration
 
-`LocalTime` 인스턴스에서 나노초 정보를 가져오는 `nanoseconds` 확장 프로퍼티가 제공됩니다.
+`LocalTime` 인스턴스에서 나노초 값을 가져오려면 `nanoseconds` 확장 프로퍼티를 사용하십시오.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.nanoseconds
+import java.time.Duration
 import java.time.LocalTime
 
 val time: LocalTime = LocalTime.of(12, 34, 56, 123_456_789)
-val nanoseconds: Duration = time.nanoseconds
-println(nanoseconds) // PT0.123456789S
+val nanoseconds: Duration = time.nanoseconds // PT0.123456789S
 ```
 
-### plus
+## 3 연산
 
-`LocalTime` 인스턴스에 `Duration`을 더하려면 `+` 연산자를 사용하십시오.
+`LocalTime` 인스턴스에서 지원하는 연산자는 다음과 같습니다:
+
+- [`LocalTime.plus(TemporalAmount): LocalTime`](#31-localtimeplustemporalamount-localtime)
+- [`LocalTime.minus(TemporalAmount): LocalTime`](#32-localtimeminustemporalamount-localtime)
+
+위 연산을 수행하기 위해 `TemporalAmount` 인스턴스가 필요하며, `LocalTime` 인스턴스를 `Duration`으로 변환할 수 있습니다.
+
+### 3.1 LocalTime.plus(TemporalAmount): LocalTime
+
+`LocalTime` 인스턴스에 `Duration`을 더하려면 `plus`(`+`) 연산자를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalTime
+import io.github.harryjhin.java.time.extension.hours
+import io.github.harryjhin.java.time.extension.minutes
+import io.github.harryjhin.java.time.extension.seconds
+import java.time.LocalTime
+
+val time: LocalTime = "12:34:56".toLocalTime()
+val result: LocalTime = time + 1.hours + 2.minutes + 3.seconds // 13:36:59
+```
+
+### 3.2 LocalTime.minus(TemporalAmount): LocalTime
+
+`LocalTime` 인스턴스에서 `Duration`을 빼려면 `minus`(`-`) 연산자를 사용하십시오.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.hours
@@ -179,35 +234,20 @@ import io.github.harryjhin.java.time.extension.minutes
 import io.github.harryjhin.java.time.extension.seconds
 import java.time.LocalTime
 
-val time: LocalTime = LocalTime.of(12, 34, 56, 123_456_789)
-val duration: Duration = 1.hours + 2.minutes + 3.seconds
-val result: LocalTime = time + duration
-println(result) // 13:37:59.123456789
+val time: LocalTime = "12:34:56".toLocalTime()
+val result: LocalTime = time - 1.hours - 2.minutes - 3.seconds // 11:32:53
 ```
 
-### minus
+## 4. 중위 연산자
 
-`LocalTime` 인스턴스에서 `Duration`을 빼려면 `-` 연산자를 사용하십시오.
+`LocalTime` 인스턴스를 다른 `java.time` 클래스로 변환하려면 다음 중위 함수를 사용하십시오:
 
-```kotlin
-import io.github.harryjhin.java.time.extension.hours
-import io.github.harryjhin.java.time.extension.minutes
-import io.github.harryjhin.java.time.extension.seconds
-import java.time.LocalTime
+- [`LocalTime.at(LocalDate): LocalDateTime`](#41-localtimeatlocaldate-localdatetime)
+- [`LocalTime.between(LocalTime): Duration`](#42-localtimebetweenlocaltime-duration)
 
-val time: LocalTime = LocalTime.of(12, 34, 56, 123_456_789)
-val duration: Duration = 1.hours + 2.minutes + 3.seconds
-val result: LocalTime = time - duration
-println(result) // 11:31:53.123456789
-```
+### 4.1 LocalTime.at(LocalDate): LocalDateTime
 
-## 중위 연산자 at
-
-`LocalTime` 인스턴스를 `at` 연산자를 사용하여 다른 `java.time` 클래스로 변환할 수 있습니다.
-
-### LocalTime at LocalDate = `LocalDateTime`
-
-`LocalTime`과 `LocalDate`를 결합하여 `LocalDateTime`으로 변환하려면 `at` 연산자를 사용하십시오.
+`LocalTime`과 `LocalDate`를 결합하여 `LocalDateTime`으로 변환하려면 `at` 중위 함수를 사용하십시오.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.at
@@ -220,6 +260,54 @@ import java.time.LocalDateTime
 val date: LocalDate = "2024-01-01".toLocalDate()
 val time: LocalTime = "12:34:56".toLocalTime()
 
-val dateTime: LocalDateTime = time at date
-println(dateTime) // 2024-01-01T12:34:56
+val dateTime: LocalDateTime = time at date // 2024-01-01T12:34:56
+```
+
+### 4.2 LocalTime.between(LocalTime): Duration
+
+두 `LocalTime` 인스턴스 사이의 시간 차이를 계산하려면 `between` 중위 함수를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.between
+import io.github.harryjhin.java.time.extension.toLocalTime
+import java.time.LocalTime
+import java.time.Duration
+
+val startTIme: LocalTime = "12:34:56".toLocalTime()
+val endTime: LocalTime = "13:35:57".toLocalTime()
+
+val duration: Duration = endTime between startTime // PT1H1M1S
+```
+
+## 5. LocalTime to String
+
+`LocalTime` 인스턴스를 `String`으로 변환하려면 다음 확장 함수를 사용하십시오:
+
+- [`LocalTime.toString(String): String`](#51-localtimetostringstring-string)
+- [`LocalTime.toString(DateTimeFormatter): String`](#52-localtimetostringdatetimeformatter-string)
+
+### 5.1 LocalTime.toString(String): String
+
+`LocalTime` 인스턴스를 지정한 패턴을 사용하여 `String`으로 변환하려면 `toString(String)` 확장 함수를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toString
+import java.time.LocalTime
+
+val time: LocalTime = LocalTime.of(12, 34, 56)
+val result: String = time.toString("HHmmss") // 123456
+```
+
+### 5.2 LocalTime.toString(DateTimeFormatter): String
+
+`LocalTime` 인스턴스를 `DateTimeFormatter`를 사용하여 `String`으로 변환하려면 `toString(DateTimeFormatter)` 확장 함수를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toString
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
+
+val time: LocalTime = LocalTime.of(12, 34, 56)
+val formatter: DateTimeFormatter = DateTimeFormatter.ofPattern("HHmmss")
+val result: String = time.toString(formatter) // 123456
 ```
