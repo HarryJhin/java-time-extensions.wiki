@@ -352,7 +352,7 @@ val dateTime: LocalDateTime = "2024-01-01T12:00:00".toLocalDateTime()
 val dayOfWeek: DayOfWeek = dateTime.toDayOfWeek() // TUESDAY
 ```
 
-## 중위 함수 at
+## 5. 중위 함수 at
 
 `LocalDateTime` 인스턴스를 `at` 중위 함수를 사용하여 다른 `java.time` 클래스로 변환할 수 있습니다.
 
