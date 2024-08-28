@@ -452,7 +452,7 @@ val endDateTIme: LocalDateTime = "2024-01-02T13:00:00".toLocalDateTime()
 val duration: Duration = startDateTIme between endDateTIme // PT25H
 ```
 
-## 6. LocalDateTime to String
+## 6 LocalDateTime to String
 
 `LocalDateTime` 인스턴스를 `String`으로 변환합니다. 지원하는 확장 함수는 다음과 같습니다:
 
