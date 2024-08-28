@@ -1,0 +1,408 @@
+`java.time.LocalDateTime` 클래스는 날짜와 시간을 함께 표현하는 불변 클래스입니다.
+
+이 페이지에서는 `java-time-extensions` 라이브러리에서 어떻게 확장 프로퍼티, 확장 함수, 중위 함수를 사용할 수 있는지 설명합니다.
+
+### 1. instance 생성
+
+`LocalDateTIme` 인스턴스를 생성하는 방법은 다음과 같습니다:
+
+- [`Long.toLocalDateTime()`](#11-long-to-localdatetime)
+- [`String.toLocalDateTime()`](#12-string-to-localdatetime)
+
+#### 1.1 Long to LocalDateTime
+
+`Long`을 `LocalDateTime`으로 변환하려면 `toLocalDateTime()` 확장 함수를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import java.time.LocalDateTime
+
+val dateTime: LocalDateTime = System.currentTimeMillis().toLocalDateTime()
+```
+
+`Long` 값은 반드시 Unix Epoch Time(1970-01-01T00:00:00Z) 이후의 시간을 나타내야 합니다.
+
+#### 1.2 String to LocalDateTime
+
+`String`을 `LocalDateTime`으로 변환하려면 `toLocalDateTime()` 확장 함수를 사용하십시오.
+
+##### 1.2.1 String.toLocalDateTime()
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import java.time.LocalDateTime
+
+val dateTime: LocalDateTime = "2024-01-01T12:00:00".toLocalDateTime()
+```
+
+`String` 값은 반드시 `yyyy-MM-dd'T'HH:mm:ss` 형식을 따라야 합니다.
+
+만약 `String`이 올바른 형식이 아니라면 `DateTimeParseException`이 발생합니다.
+
+예외를 던지는 대신 `null`을 반환하려면 `toLocalDateTimeOrNull()` 확장 함수를 사용하십시오.
+
+##### 1.2.2 String.toLocalDateTimeOrNull()
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalDateTimeOrNull
+import java.time.LocalDateTime
+
+val dateTime: LocalDateTime? = "2024-01-01-01".toLocalDateTimeOrNull()
+```
+
+만약 `String`이 일반적인 `yyyy-MM-dd'T'HH:mm:ss` 형식이 아니라면 `toLocalDateTime(String)` 또는 `toLocalDateTime(DateTimeFormatter)` 확장
+함수를 사용하십시오.
+
+##### 1.2.3 String.toLocalDateTime(String)
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import java.time.LocalDateTime
+
+val dateTime: LocalDateTime = "24/01/01 12:00:00".toLocalDateTime("yy/MM/dd HH:mm:ss")
+```
+
+##### 1.2.4 String.toLocalDateTime(DateTimeFormatter)
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+
+val formatter: DateTimeFormatter = DateTimeFormatter.ofPattern("yy/MM/dd HH:mm:ss")
+val dateTime: LocalDateTime = "24/01/01 12:00:00".toLocalDateTime(formatter)
+```
+
+만약 `String`이 지정한 형식과 일치하지 않는 경우 `DateTimeParseException`이 발생합니다.
+
+예외를 던지는 대신 `null`을 반환하려면 `toLocalDateTimeOrNull(String)` 또는 `toLocalDateTimeOrNull(DateTimeFormatter)` 확장 함수를 사용하십시오.
+
+##### 1.2.5 String.toLocalDateTimeOrNull(String)
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalDateTimeOrNull
+import java.time.LocalDateTime
+
+val dateTime: LocalDateTime? = "24/01/01 12:00:00".toLocalDateTimeOrNull("yy/MM/dd HH:mm:ss")
+```
+
+##### 1.2.6 String.toLocalDateTimeOrNull(DateTimeFormatter)
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalDateTimeOrNull
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+
+val formatter: DateTimeFormatter = DateTimeFormatter.ofPattern("yy/MM/dd HH:mm:ss")
+val dateTime: LocalDateTime? = "24/01/01 12:00:00".toLocalDateTimeOrNull(formatter)
+```
+
+## 2. LocalDateTime to TemporalAmount
+
+`LocalDateTime` 인스턴스는 날짜와 시간 정보를 포함하고 있습니다. 따라서 날짜는 `Period`, 시간은 `Duration`으로 변환할 수 있습니다.
+
+`LocalDateTime` 인스턴스에서 지원하는 확장 프로퍼티는 다음과 같습니다:
+
+- [`LocalDateTime.years`](#21-localdatetimeyears)
+- [`LocalDateTime.months`](#22-localdatetimemonths)
+- [`LocalDateTime.days`](#23-localdatetimedays)
+- [`LocalDateTime.hours`](#24-localdatetimehours)
+- [`LocalDateTime.minutes`](#25-localdatetimeminutes)
+- [`LocalDateTime.seconds`](#26-localdatetimeseconds)
+- [`LocalDateTime.milliseconds`](#27-localdatetimemilliseconds)
+- [`LocalDateTime.microseconds`](#28-localdatetimemicroseconds)
+- [`LocalDateTime.nanoseconds`](#29-localdatetimenanoseconds)
+
+### 2.1 LocalDateTime.years
+
+`LocalDateTime` 인스턴스에서 연도 값을 가져오려면 `years` 확장 프로퍼티를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import io.github.harryjhin.java.time.extension.years
+import java.time.LocalDateTime
+import java.time.Period
+
+val dateTime: LocalDateTime = "2024-01-01T12:00:00".toLocalDateTime()
+val period: Period = dateTime.years // P2024Y
+```
+
+### 2.2 LocalDateTime.months
+
+`LocalDateTime` 인스턴스에서 월 값을 가져오려면 `months` 확장 프로퍼티를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import io.github.harryjhin.java.time.extension.months
+import java.time.LocalDateTime
+import java.time.Period
+
+val dateTime: LocalDateTime = "2024-01-01T12:00:00".toLocalDateTime()
+val period: Period = dateTime.months // P1M
+```
+
+### 2.3 LocalDateTime.days
+
+`LocalDateTime` 인스턴스에서 일 값을 가져오려면 `days` 확장 프로퍼티를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import io.github.harryjhin.java.time.extension.days
+import java.time.LocalDateTime
+import java.time.Period
+
+val dateTime: LocalDateTime = "2024-01-01T12:00:00".toLocalDateTime()
+val period: Period = dateTime.days // P1D
+```
+
+### 2.4 LocalDateTime.hours
+
+`LocalDateTime` 인스턴스에서 시간 값을 가져오려면 `hours` 확장 프로퍼티를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import io.github.harryjhin.java.time.extension.hours
+import java.time.LocalDateTime
+import java.time.Duration
+
+val dateTime: LocalDateTime = "2024-01-01T12:00:00".toLocalDateTime()
+val duration: Duration = dateTime.hours // PT12H
+```
+
+### 2.5 LocalDateTime.minutes
+
+`LocalDateTime` 인스턴스에서 분 값을 가져오려면 `minutes` 확장 프로퍼티를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import io.github.harryjhin.java.time.extension.minutes
+import java.time.LocalDateTime
+import java.time.Duration
+
+val dateTime: LocalDateTime = "2024-01-01T12:34:56".toLocalDateTime()
+val duration: Duration = dateTime.minutes // PT34M
+```
+
+### 2.6 LocalDateTime.seconds
+
+`LocalDateTime` 인스턴스에서 초 값을 가져오려면 `seconds` 확장 프로퍼티를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import io.github.harryjhin.java.time.extension.seconds
+import java.time.LocalDateTime
+import java.time.Duration
+
+val dateTime: LocalDateTime = "2024-01-01T12:34:56".toLocalDateTime()
+val duration: Duration = dateTime.seconds // PT56S
+```
+
+### 2.7 LocalDateTime.milliseconds
+
+`LocalDateTime` 인스턴스에서 나노초 값을 밀리초 단위까지 가져오려면 `milliseconds` 확장 프로퍼티를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import io.github.harryjhin.java.time.extension.milliseconds
+import java.time.LocalDateTime
+import java.time.Duration
+
+val dateTime: LocalDateTime = "2024-01-01T12:34:56.123456789".toLocalDateTime("yyyy-MM-dd'T'HH:mm:ss.SSSSSSSSS")
+val duration: Duration = dateTime.milliseconds // PT0.123S
+```
+
+### 2.8 LocalDateTime.microseconds
+
+`LocalDateTime` 인스턴스에서 나노초 값을 마이크로초 단위까지 가져오려면 `microseconds` 확장 프로퍼티를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import io.github.harryjhin.java.time.extension.microseconds
+import java.time.LocalDateTime
+import java.time.Duration
+
+val dateTime: LocalDateTime = "2024-01-01T12:34:56.123456789".toLocalDateTime("yyyy-MM-dd'T'HH:mm:ss.SSSSSSSSS")
+val duration: Duration = dateTime.microseconds // PT0.123456S
+```
+
+### 2.9 LocalDateTime.nanoseconds
+
+`LocalDateTime` 인스턴스에서 나노초 값을 나노초 단위까지 가져오려면 `nanoseconds` 확장 프로퍼티를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import io.github.harryjhin.java.time.extension.nanoseconds
+import java.time.LocalDateTime
+import java.time.Duration
+
+val dateTime: LocalDateTime = "2024-01-01T12:34:56.123456789".toLocalDateTime("yyyy-MM-dd'T'HH:mm:ss.SSSSSSSSS")
+val duration: Duration = dateTime.nanoseconds // PT0.123456789S
+```
+
+## 연산
+
+`LocalDateTime` 인스턴스에서 지원하는 연산자는 다음과 같습니다:
+
+- [`LocalDateTime.plus(TemporalAmount)`](#31-localdatetimeplustemporalamount)
+- [`LocalDateTime.minus(TemporalAmount)`](#32-localdatetimeminustemporalamount)
+
+### 3.1 LocalDateTime.plus(TemporalAmount)
+
+`LocalDateTime` 인스턴스에 `Period`를 더하려면 `plus`(`+`) 연산자를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import io.github.harryjhin.java.time.extension.days
+import java.time.LocalDateTime
+
+var dateTime: LocalDateTime = "2024-01-01T12:00:00".toLocalDateTime()
+dateTime += 1.days // 2024-01-02T12:00:00
+```
+
+### 3.2 LocalDateTime.minus(TemporalAmount)
+
+`LocalDateTime` 인스턴스에서 `Period`를 빼려면 `minus`(`-`) 연산자를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import io.github.harryjhin.java.time.extension.hours
+import java.time.LocalDateTime
+
+var dateTime: LocalDateTime = "2024-01-02T12:00:00".toLocalDateTime()
+dateTime -= 1.hours // 2024-01-02T11:00:00
+```
+
+## LocalDateTime to java.time.*
+
+`LocalDateTime` 인스턴스를 다른 `java.time` 클래스로 변환합니다. 지원하는 타입은 다음과 같습니다:
+
+- [`LocalDateTime.toYear()`](#41-localdatetimetoyear)
+- [`LocalDateTime.toMonth()`](#42-localdatetimetomonth)
+- [`LocalDateTime.toYearMonth()`](#43-localdatetimetoyearmonth)
+- [`LocalDateTime.toMonthDay()`](#44-localdatetimetomonthday)
+- [`LocalDateTime.toDayOfWeek()`](#45-localdatetimetodayofweek)
+
+### 4.1 LocalDateTime.toYear()
+
+`LocalDateTime` 인스턴스에서 연도 값만 가져와서 `Year` 인스턴스로 변환하려면 `toYear()` 확장 함수를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import io.github.harryjhin.java.time.extension.toYear
+import java.time.LocalDateTime
+import java.time.Year
+
+val dateTime: LocalDateTime = "2024-01-01T12:00:00".toLocalDateTime()
+val year: Year = dateTime.toYear() // 2024
+```
+
+### 4.2 LocalDateTime.toMonth()
+
+`LocalDateTime` 인스턴스에서 월 값만 가져와서 `Month` 인스턴스로 변환하려면 `toMonth()` 확장 함수를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import io.github.harryjhin.java.time.extension.toMonth
+import java.time.LocalDateTime
+import java.time.Month
+
+val dateTime: LocalDateTime = "2024-01-01T12:00:00".toLocalDateTime()
+val month: Month = dateTime.toMonth() // JANUARY
+```
+
+### 4.3 LocalDateTime.toYearMonth()
+
+`LocalDateTime` 인스턴스에서 연도와 월 값을 가져와서 `YearMonth` 인스턴스로 변환하려면 `toYearMonth()` 확장 함수를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import io.github.harryjhin.java.time.extension.toYearMonth
+import java.time.LocalDateTime
+import java.time.YearMonth
+
+val dateTime: LocalDateTime = "2024-01-01T12:00:00".toLocalDateTime()
+val yearMonth: YearMonth = dateTime.toYearMonth() // 2024-01
+```
+
+### 4.4 LocalDateTime.toMonthDay()
+
+`LocalDateTime` 인스턴스에서 월과 일 값을 가져와서 `MonthDay` 인스턴스로 변환하려면 `toMonthDay()` 확장 함수를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import io.github.harryjhin.java.time.extension.toMonthDay
+import java.time.LocalDateTime
+import java.time.MonthDay
+
+val dateTime: LocalDateTime = "2024-01-01T12:00:00".toLocalDateTime()
+val monthDay: MonthDay = dateTime.toMonthDay() // --01-01
+```
+
+### 4.5 LocalDateTime.toDayOfWeek()
+
+`LocalDateTime` 인스턴스에서 요일 값을 가져와서 `DayOfWeek` 인스턴스로 변환하려면 `toDayOfWeek()` 확장 함수를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import io.github.harryjhin.java.time.extension.toDayOfWeek
+import java.time.LocalDateTime
+import java.time.DayOfWeek
+
+val dateTime: LocalDateTime = "2024-01-01T12:00:00".toLocalDateTime()
+val dayOfWeek: DayOfWeek = dateTime.toDayOfWeek() // TUESDAY
+```
+
+## 중위 함수 at
+
+`LocalDateTime` 인스턴스를 `at` 중위 함수를 사용하여 다른 `java.time` 클래스로 변환할 수 있습니다.
+
+지원하는 `at` 중위 함수는 다음과 같습니다:
+
+- [`LocalDateTime.at(ZoneOffset): OffsetDateTime`](#51-localdatetimeatzoneoffset-offsetdatetime)
+- [`LocalDateTime.at(ZoneId): ZonedDateTime`](#52-localdatetimeatzoneid-zoneddatetime)
+- [`LocalDateTime.at(String): ZonedDateTime`](#53-localdatetimeatstring-zoneddatetime)
+
+### 5.1 LocalDateTime.at(ZoneOffset): OffsetDateTime
+
+`LocalDateTime`와 `ZoneOffset`을 결합하여 `OffsetDateTime`로 변환하려면 `at` 중위 함수를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.at
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import java.time.LocalDateTime
+import java.time.OffsetDateTime
+import java.time.ZoneOffset
+
+val dateTime: LocalDateTime = "2024-01-01T12:00:00".toLocalDateTime()
+val zoneOffset: ZoneOffset = ZoneOffset.ofHours(9)
+val offsetDateTime: OffsetDateTime = dateTime at zoneOffset // 2024-01-01T12:00+09:00
+```
+
+### 5.2 LocalDateTime.at(ZoneId): ZonedDateTime
+
+`LocalDateTime`와 `ZoneId`를 결합하여 `ZonedDateTime`로 변환하려면 `at` 중위 함수를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.at
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import java.time.LocalDateTime
+import java.time.ZoneId
+import java.time.ZonedDateTime
+
+val dateTime: LocalDateTime = "2024-01-01T12:00:00".toLocalDateTime()
+val zonedDateTime: ZonedDateTime = dateTime at ZoneId.of("Asia/Seoul") // 2024-01-01T12:00+09:00[Asia/Seoul]
+```
+
+### 5.3 LocalDateTime.at(String): ZonedDateTime
+
+`LocalDateTime`와 `String`(zoneId 문자열)을 결합하여 `ZonedDateTime`로 변환하려면 `at` 중위 함수를 사용하십시오.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.at
+import io.github.harryjhin.java.time.extension.toLocalDateTime
+import java.time.LocalDateTime
+import java.time.ZonedDateTime
+
+val dateTime: LocalDateTime = "2024-01-01T12:00:00".toLocalDateTime()
+val zonedDateTime: ZonedDateTime = dateTime at "Asia/Seoul" // 2024-01-01T12:00+09:00[Asia/Seoul]
+```
