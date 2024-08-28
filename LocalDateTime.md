@@ -272,7 +272,7 @@ var dateTime: LocalDateTime = "2024-01-02T12:00:00".toLocalDateTime()
 dateTime -= 1.hours // 2024-01-02T11:00:00
 ```
 
-## LocalDateTime to java.time.*
+## 4. LocalDateTime to java.time.*
 
 `LocalDateTime` 인스턴스를 다른 `java.time` 클래스로 변환합니다. 지원하는 타입은 다음과 같습니다:
 
