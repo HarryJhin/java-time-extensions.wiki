@@ -6,10 +6,30 @@
 
 `Year` 인스턴스를 생성하는 방법은 다음과 같습니다:
 
-- [`Int.toYear(): Year`](#11-inttoyear-year)
-- [`Int.toYearOrNull(): Year?`](#12-inttoyearornull-year)
-- [`Long.toYear(): Year`](#13-longtoyear-year)
-- [`Long.toYearOrNull(): Year?`](#14-longtoyearornull-year)
+- [1 instance 생성](#1-instance-생성)
+  - [1.1 Int.toYear(): Year](#11-inttoyear-year)
+  - [1.2 Int.toYearOrNull(): Year?](#12-inttoyearornull-year)
+  - [1.3 Long.toYear(): Year](#13-longtoyear-year)
+  - [1.4 Long.toYearOrNull(): Year?](#14-longtoyearornull-year)
+  - [1.5 String.toYear(): Year](#15-stringtoyear-year)
+  - [1.6 String.toYearOrNull(): Year?](#16-stringtoyearornull-year)
+  - [1.7 String.toYear(String): Year](#17-stringtoyearstring-year)
+  - [1.8 String.toYearOrNull(String): Year?](#18-stringtoyearornullstring-year)
+  - [1.9 String.toYear(DateTimeFormatter): Year](#19-stringtoyeardatetimeformatter-year)
+  - [1.10 String.toYearOrNull(DateTimeFormatter): Year?](#110-stringtoyearornulldatetimeformatter-year)
+- [2 Year to TemporalAmount](#2-year-to-temporalamount)
+  - [2.1 Year.years: Period](#21-yearyears-period)
+- [3 연산](#3-연산)
+  - [3.1 Year.plus(TemporalAmount): Year](#31-yearplustemporalamount-year)
+  - [3.2 Year.minus(TemporalAmount): Year](#32-yearminustemporalamount-year)
+- [4 중위 함수](#4-중위-함수)
+  - [4.1 Year.at(Month): YearMonth](#41-yearatmonth-yearmonth)
+  - [4.2 Year.at(MonthDay): LocalDate](#42-yearatmonthday-localdate)
+  - [4.3 Year.at(Int): LocalDate](#43-yearatint-localdate)
+  - [4.4 Year.between(Year): Period](#44-yearbetweenyear-period)
+- [5 Year to String](#5-year-to-string)
+  - [5.1 Year.toString(String): String](#51-yeartostringstring-string)
+  - [5.2 Year.toString(DateTimeFormatter): String](#52-yeartostringdatetimeformatter-string)
 
 ### 1.1 Int.toYear(): Year
 

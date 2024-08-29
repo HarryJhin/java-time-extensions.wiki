@@ -114,8 +114,8 @@ pattern.year=yy
 
 이 속성은 [`String.toYear(): Year`][13], [`String.toYearOrNull(): Year?`][14] 함수에 적용됩니다.
 
-[13]: https://github.com/HarryJhin/java-time-extensions/wiki/Year#11-stringtoyear-year
-[14]: https://github.com/HarryJhin/java-time-extensions/wiki/Year#12-stringtoyearornull-year
+[13]: https://github.com/HarryJhin/java-time-extensions/wiki/Year#15-stringtoyear-year
+[14]: https://github.com/HarryJhin/java-time-extensions/wiki/Year#16-stringtoyearornull-year
 
 ### pattern.year-month
 
