@@ -1,15 +1,15 @@
 [java.time.OffsetDateTime]은 날짜, 시간, 시간대 정보를 포함하는 불변 클래스입니다.
 
-## 1 instance 생성
+## 1 Instance 생성
 
 `OffsetDateTime` 인스턴스를 생성하는 방법은 다음과 같습니다:
 
-- [1.1 String.toOffsetDateTime(): OffsetDateTime](#11-stringtooffsetdatetime-offsetdatetime)
-- [1.2 String.toOffsetDateTimeOrNull(): OffsetDateTime?](#12-stringtooffsetdatetimeornull-offsetdatetime)
-- [1.3 String.toOffsetDateTime(String): OffsetDateTime](#13-stringtooffsetdatetimestring-offsetdatetime)
-- [1.4 String.toOffsetDateTimeOrNull(String): OffsetDateTime?](#14-stringtooffsetdatetimeornullstring-offsetdatetime)
-- [1.5 String.toOffsetDateTime(DateTimeFormatter): OffsetDateTime](#15-stringtooffsetdatetimedatetimeformatter-offsetdatetime)
-- [1.6 String.toOffsetDateTimeOrNull(DateTimeFormatter): OffsetDateTime?](#16-stringtooffsetdatetimeornulldatetimeformatter-offsetdatetime)
+- [String.toOffsetDateTime(): OffsetDateTime](#11-stringtooffsetdatetime-offsetdatetime)
+- [String.toOffsetDateTimeOrNull(): OffsetDateTime?](#12-stringtooffsetdatetimeornull-offsetdatetime)
+- [String.toOffsetDateTime(String): OffsetDateTime](#13-stringtooffsetdatetimestring-offsetdatetime)
+- [String.toOffsetDateTimeOrNull(String): OffsetDateTime?](#14-stringtooffsetdatetimeornullstring-offsetdatetime)
+- [String.toOffsetDateTime(DateTimeFormatter): OffsetDateTime](#15-stringtooffsetdatetimedatetimeformatter-offsetdatetime)
+- [String.toOffsetDateTimeOrNull(DateTimeFormatter): OffsetDateTime?](#16-stringtooffsetdatetimeornulldatetimeformatter-offsetdatetime)
 
 ### 1.1 String.toOffsetDateTime(): OffsetDateTime
 
@@ -131,19 +131,22 @@ val offsetDateTime: OffsetDateTime? = "24-01-01T00:00:00+09:00".toOffsetDateTime
 val offsetDateTime: OffsetDateTime? = "2024-01-01".toOffsetDateTimeOrNull(formatter) // null
 ```
 
-## 2 OffsetDateTime to TemporalAmount
+## 2 기간
 
-`OffsetDateTime` 인스턴스에서 `TemporalAmount`로 가져오는 방법은 다음과 같습니다:
+`OffsetDateTime` 인스턴스는 연, 월, 일, 시, 분, 초, 나노초 정보를 가지고 있으므로,
+이 정보를 `Period`와 `Duration`으로 가져올 수 있습니다:
 
-- [2.1 OffsetDateTime.years: Period](#21-offsetdatetimeyears-period)
-- [2.2 OffsetDateTime.months: Period](#22-offsetdatetimemonths-period)
-- [2.3 OffsetDateTime.days: Period](#23-offsetdatetimedays-period)
-- [2.4 OffsetDateTime.hours: Duration](#24-offsetdatetimehours-duration)
-- [2.5 OffsetDateTime.minutes: Duration](#25-offsetdatetimeminutes-duration)
-- [2.6 OffsetDateTime.seconds: Duration](#26-offsetdatetimeseconds-duration)
-- [2.7 OffsetDateTime.milliseconds: Duration](#27-offsetdatetimemilliseconds-duration)
-- [2.8 OffsetDateTime.microseconds: Duration](#28-offsetdatetimemicroseconds-duration)
-- [2.9 OffsetDateTime.nanoseconds: Duration](#29-offsetdatetimenanoseconds-duration)
+지원하는 확장 프로퍼티는 다음과 같습니다:
+
+- [OffsetDateTime.years: Period](#21-offsetdatetimeyears-period)
+- [OffsetDateTime.months: Period](#22-offsetdatetimemonths-period)
+- [OffsetDateTime.days: Period](#23-offsetdatetimedays-period)
+- [OffsetDateTime.hours: Duration](#24-offsetdatetimehours-duration)
+- [OffsetDateTime.minutes: Duration](#25-offsetdatetimeminutes-duration)
+- [OffsetDateTime.seconds: Duration](#26-offsetdatetimeseconds-duration)
+- [OffsetDateTime.milliseconds: Duration](#27-offsetdatetimemilliseconds-duration)
+- [OffsetDateTime.microseconds: Duration](#28-offsetdatetimemicroseconds-duration)
+- [OffsetDateTime.nanoseconds: Duration](#29-offsetdatetimenanoseconds-duration)
 
 ### 2.1 OffsetDateTime.years: Period
 
@@ -266,8 +269,8 @@ val duration: Duration = offsetDateTime.nanoseconds // PT0.123456789S
 
 `OffsetDateTime` 인스턴스에서 지원하는 연산은 다음과 같습니다:
 
-- [3.1 OffsetDateTime.plus(TemporalAmount): OffsetDateTime](#31-offsetdatetimeplustemporalamount-offsetdatetime)
-- [3.2 OffsetDateTime.minus(TemporalAmount): OffsetDateTime](#32-offsetdatetimeminustemporalamount-offsetdatetime)
+- [OffsetDateTime.plus(TemporalAmount): OffsetDateTime](#31-offsetdatetimeplustemporalamount-offsetdatetime)
+- [OffsetDateTime.minus(TemporalAmount): OffsetDateTime](#32-offsetdatetimeminustemporalamount-offsetdatetime)
 
 ### 3.1 OffsetDateTime.plus(TemporalAmount): OffsetDateTime
 
@@ -295,13 +298,81 @@ var offsetDateTime: OffsetDateTime = "2024-01-01T00:00+09:00".toOffsetDateTime()
 offsetDateTime -= 1.years // 2023-01-01T00:00+09:00
 ```
 
-## 4 중위 함수
+## 4 분해
+
+`OffsetDateTime`는 연, 월, 일, 시, 분, 초, 나노초 정보를 포함하고 있습니다.
+따라서 다른 `java.time` 클래스로 분해할 수 있습니다.
+
+지원하는 확장 함수는 다음과 같습니다:
+
+- [OffsetDateTime.toYear(): Year](#41-offsetdatetimetoyear-year)
+- [OffsetDateTime.toMonth(): Month](#42-offsetdatetimetomonth-month)
+- [OffsetDateTime.toYearMonth(): YearMonth](#43-offsetdatetimetoyearmonth-yearmonth)
+- [OffsetDateTime.toMonthDay(): MonthDay](#44-offsetdatetimetomonthday-monthday)
+
+### 4.1 OffsetDateTime.toYear(): Year
+
+`OffsetDateTime` 인스턴스에서 연(`year`)을 `Year` 인스턴스로 변환합니다.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toOffsetDateTime
+import io.github.harryjhin.java.time.extension.toYear
+import java.time.OffsetDateTime
+import java.time.Year
+
+val offsetDateTime: OffsetDateTime = "2024-01-01T00:00+09:00".toOffsetDateTime()
+val year: Year = offsetDateTime.toYear() // 2024
+```
+
+### 4.2 OffsetDateTime.toMonth(): Month
+
+`OffsetDateTime` 인스턴스에서 월(`month`)을 `Month` 인스턴스로 변환합니다.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toMonth
+import io.github.harryjhin.java.time.extension.toOffsetDateTime
+import java.time.OffsetDateTime
+import java.time.Month
+
+val offsetDateTime: OffsetDateTime = "2024-01-01T00:00+09:00".toOffsetDateTime()
+val month: Month = offsetDateTime.toMonth() // JANUARY
+```
+
+### 4.3 OffsetDateTime.toYearMonth(): YearMonth
+
+`OffsetDateTime` 인스턴스에서 연(`year`)과 월(`month`)을 결합하여 `YearMonth` 인스턴스로 변환합니다.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toOffsetDateTime
+import io.github.harryjhin.java.time.extension.toYearMonth
+import java.time.OffsetDateTime
+import java.time.YearMonth
+
+val offsetDateTime: OffsetDateTime = "2024-01-01T00:00+09:00".toOffsetDateTime()
+val yearMonth: YearMonth = offsetDateTime.toYearMonth() // 2024-01
+```
+
+### 4.4 OffsetDateTime.toMonthDay(): MonthDay
+
+`OffsetDateTime` 인스턴스에서 월(`month`)과 일(`day`)을 결합하여 `MonthDay` 인스턴스로 변환합니다.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toOffsetDateTime
+import io.github.harryjhin.java.time.extension.toMonthDay
+import java.time.OffsetDateTime
+import java.time.MonthDay
+
+val offsetDateTime: OffsetDateTime = "2024-01-01T00:00+09:00".toOffsetDateTime()
+val monthDay: MonthDay = offsetDateTime.toMonthDay() // --01-01
+```
+
+## 5 비교
 
 `OffsetDateTime` 인스턴스에서 지원하는 중위 함수는 다음과 같습니다:
 
-- [4.1 OffsetDateTime.between(OffsetDateTime): Duration](#41-offsetdatetimebetweenoffsetdatetime-duration)
+- [OffsetDateTime.between(OffsetDateTime): Duration](#51-offsetdatetimebetweenoffsetdatetime-duration)
 
-### 4.1 OffsetDateTime.between(OffsetDateTime): Duration
+### 5.1 OffsetDateTime.between(OffsetDateTime): Duration
 
 두 `OffsetDateTime` 인스턴스 사이의 시간 간격을 계산하여 `Duration`으로 반환합니다.
 
@@ -315,7 +386,7 @@ val end: OffsetDateTime = "2024-01-02T00:00+09:00".toOffsetDateTime()
 val duration: Duration = start between end // PT24H
 ```
 
-## 5 toString
+## 6 포맷
 
 `OffsetDateTime` 인스턴스를 `String`으로 변환하는 방법은 다음과 같습니다:
 
