@@ -325,7 +325,7 @@ val period: Period = start between end // P1Y
 
 ## 6 포맷
 
-### 5.1 Year.toString(String): String
+### 6.1 Year.toString(String): String
 
 `Year` 인스턴스를 지정한 패턴을 사용하여 `String`으로 포매팅합니다.
 
@@ -338,7 +338,7 @@ val year: Year = 2024.toYear()
 val result: String = year.toString("yy") // 24
 ```
 
-### 5.2 Year.toString(DateTimeFormatter): String
+### 6.2 Year.toString(DateTimeFormatter): String
 
 `Year` 인스턴스를 `DateTimeFormatter`를 사용하여 `String`으로 포매팅합니다.
 
