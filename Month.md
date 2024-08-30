@@ -1,112 +1,171 @@
 `java.time.Month` 클래스는 월을 나타내는 클래스입니다.
 
-이 페이지에서는 `java-time-extensions`에서 제공하는 `Month` 클래스의 확장 기능에 대해 설명합니다.
+## 1 Instance 생성
 
-## instance 생성
+### 1.1 Int.toMonth(): Month
 
-### Int to Month
-
-`Int`를 `Month`로 변환하려면 `toMonth()` 확장 함수를 사용하십시오.
+주어진 `Int`를 `Month`로 파싱합니다.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.toMonth
 import java.time.Month
 
-val month: Month = 1.toMonth()
-println(month) // JANUARY
+val month: Month = 1.toMonth() // JANUARY
 ```
 
-만약 `Int`가 `Month`의 범위를 벗어나면 `IllegalArgumentException`이 발생합니다.
+`Int` 값이 `Month`의 범위를 벗어나면 `DateTimeException`이 발생합니다.
 
-예외를 던지는 대신 `null`을 반환하려면 `toMonthOrNull()` 확장 함수를 사용하십시오.
+```kotlin
+val month: Month = 13.toMonth() // throw DateTimeException
+```
+
+### 1.2 Int.toMonthOrNull(): Month?
+
+주어진 `Int`를 `Month`로 파싱하고 예외가 발생하면 `null`을 반환합니다.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.toMonthOrNull
 import java.time.Month
 
-val month: Month? = 13.toMonthOrNull()
-println(month) // null
+val month: Month? = 1.toMonthOrNull() // JANUARY
 ```
 
-### Long to Month
+`Int` 값이 `Month`의 범위를 벗어나면 `null`을 반환합니다.
 
-`Long`을 `Month`로 변환하려면 `toMonth()` 확장 함수를 사용하십시오.
+```kotlin
+val month: Month? = 13.toMonthOrNull() // null
+```
+
+### 1.3 Long.toMonth(): Month
+
+주어진 `Long`을 `Month`로 파싱합니다.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.toMonth
 import java.time.Month
 
-val month: Month = 1L.toMonth()
-println(month) // JANUARY
+val month: Month = 1L.toMonth() // JANUARY
 ```
 
-만약 `Long`이 `Month`의 범위를 벗어나면 `IllegalArgumentException`이 발생합니다.
+`Long` 값이 `Int`로 표현할 수 없으면 `ArithmeticException`이 발생합니다.
 
-예외를 던지는 대신 `null`을 반환하려면 `toMonthOrNull()` 확장 함수를 사용하십시오.
+```kotlin
+val month: Month = Long.MXA_VALUE.toMonth() // throw ArithmeticException
+```
+
+만약 `Long`이 `Month`의 범위를 벗어나면 `DateTimeException`이 발생합니다.
+
+```kotlin
+val month: Month = 13L.toMonth() // throw DateTimeException
+```
+
+### 1.4 Long.toMonthOrNull(): Month?
+
+주어진 `Long`을 `Month`로 파싱하고 예외가 발생하면 `null`을 반환합니다.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.toMonthOrNull
 import java.time.Month
 
-val month: Month? = 13L.toMonthOrNull()
-println(month) // null
+val month: Month? = 12L.toMonthOrNull() // DECEMBER
 ```
 
-## 연산
+`Long` 값이 `Int`로 표현할 수 없으면 `null`을 반환합니다.
 
-`Month` 인스턴스에 대해 다음 연산을 수행할 수 있습니다:
+```kotlin
+val month: Month? = Long.MAX_VALUE.toMonthOrNull() // null
+```
 
-- `+`
-- `-`
+`Long` 값이 `Month`의 범위를 벗어나면 `null`을 반환합니다.
 
-위 연산을 수행하기 위해 `TemporalAmount` 인스턴스가 필요하며, `Month` 인스턴스를 `Period`로 변환할 수 있습니다.
+```kotlin
+val month: Month? = 13L.toMonthOrNull() // null
+```
 
-### Month to Period
+### 1.5 String.toMonth(): Month
 
-`Month` 인스턴스를 `Period`로 변환하려면 `months` 확장 프로퍼티를 사용하십시오.
+주어진 `String`을 `Month`로 파싱합니다.
+기본 패턴은 다음과 같습니다:
+
+- `Jan`, `JANUARY`, `1`: `Month.JANUARY`
+- `Feb`, `FEBRUARY`, `2`: `Month.FEBRUARY`
+- `Mar`, `MARCH`, `3`: `Month.MARCH`
+- `Apr`, `APRIL`, `4`: `Month.APRIL`
+- `May`, `MAY`, `5`: `Month.MAY`
+- `Jun`, `JUNE`, `6`: `Month.JUNE`
+- `Jul`, `JULY`, `7`: `Month.JULY`
+- `Aug`, `AUGUST`, `8`: `Month.AUGUST`
+- `Sep`, `SEPTEMBER`, `9`: `Month.SEPTEMBER`
+- `Oct`, `OCTOBER`, `10`: `Month.OCTOBER`
+- `Nov`, `NOVEMBER`, `11`: `Month.NOVEMBER`
+- `Dec`, `DECEMBER`, `12`: `Month.DECEMBER`
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toMonth
+import java.time.Month
+
+val month: Month = "Jan".toMonth() // JANUARY
+```
+
+### 1.6 String.toMonthOrNull(): Month?
+
+주어진 `String`을 `Month`로 파싱하고 예외가 발생하면 `null`을 반환합니다.
+기본 패턴은 위 `String.toMonth()`과 동일합니다.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toMonthOrNull
+import java.time.Month
+
+val month: Month? = "Jan".toMonthOrNull() // JANUARY
+```
+
+## 2 기간
+
+### 2.1 Month.months: Period
+
+`Month` 인스턴스에서 월(`month`) 정보를 `Period`로 가져옵니다.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.months
 import java.time.Month
 import java.time.Period
 
-val period: Period = Month.JANUARY.months
-println(period) // P1M
+val period: Period = Month.JANUARY.months // P1M
 ```
 
-### plus
+## 3 연산
 
-`Temporal` 인스턴스에 `Period`를 더하려면 `+` 연산자를 사용하십시오.
+### 3.1 Month.plus(TemporalAmount): Month
+
+`Month` 인스턴스에 `TemporalAmount`를 더합니다.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.months
-import io.github.harryjhin.java.time.extension.toLocalDate
-import java.time.LocalDate
+import java.time.Month
+import java.time.Period
 
-val date: LocalDate = "2024-01-01".toLocalDate()
-println(date + 1.months) // 2024-02-01
+var month: Month = Month.JANUARY
+month += 1.months // FEBRUARY
 ```
 
-### minus
+### 3.2 Month.minus(TemporalAmount): Month
 
-`Temporal` 인스턴스에서 `Period`를 빼려면 `-` 연산자를 사용하십시오.
+`Month` 인스턴스에서 `TemporalAmount`를 뺍니다.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.months
-import io.github.harryjhin.java.time.extension.toLocalDate
-import java.time.LocalDate
+import java.time.Month
+import java.time.Period
 
-val date: LocalDate = "2024-01-01".toLocalDate()
-println(date - 1.months) // 2023-12-01
+var month: Month = Month.FEBRUARY
+month -= 1.months // JANUARY
 ```
 
-## 중위 연산자 at
+## 4 결합
 
-`Month` 인스턴스에 `at` 연산자를 사용하여 다른 `java.time` 클래스로 변환할 수 있습니다.
+### 4.1 Month.at(Year): YearMonth
 
-### Month at Year = `YearMonth`
-
-`Month`와 `Year`를 결합하여 `YearMonth`로 변환하려면 `at` 연산자를 사용하십시오.
+`Month`와 `Year`를 결합하여 `YearMonth` 인스턴스를 생성합니다.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.at
@@ -118,13 +177,10 @@ import java.time.YearMonth
 
 val year: Year = 2024.toYear()
 val month: Month = 1.toMonth()
-
-val yearMonth: YearMonth = year at month
-
-println(yearMonth) // 2024-01
+val yearMonth: YearMonth = year at month // 2024-01
 ```
 
-### Month at dayOfMonth = `MonthDay`
+### 4.2 Month.at(Int): MonthDay
 
 `Month`와 `dayOfMonth`를 결합하여 `MonthDay`로 변환하려면 `at` 연산자를 사용하십시오.
 
@@ -135,9 +191,34 @@ import java.time.Month
 import java.time.MonthDay
 
 val month: Month = 1.toMonth()
-val dayOfMonth: Int = 1
+val monthDay: MonthDay = month at 1 // --01-01
+```
 
-val monthDay: MonthDay = month at dayOfMonth
+## 5 포맷
 
-println(monthDay) // --01-01
+### 5.1 Month.toString(String): String
+
+`Month` 인스턴스를 지정한 패턴을 사용하여 `String`으로 포매팅합니다.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toString
+import java.time.Month
+
+val month: Month = Month.JANUARY
+val string: String = month.toString("MMM") // Jan
+```
+
+### 5.2 Month.toString(DateTimeFormatter): String
+
+`Month` 인스턴스를 지정한 `DateTimeFormatter`를 사용하여 `String`으로 포매팅합니다.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toDateTimeFormatter
+import io.github.harryjhin.java.time.extension.toString
+import java.time.Month
+import java.time.format.DateTimeFormatter
+
+val month: Month = Month.JANUARY
+val formatter: DateTimeFormatter = "MMM"
+val string: String = month.toString(formatter) // Jan
 ```
