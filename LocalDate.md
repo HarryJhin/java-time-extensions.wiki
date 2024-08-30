@@ -296,7 +296,7 @@ val date: LocalDate = "2024-01-01".toLocalDate()
 val dayOfWeek: DayOfWeek = date.toDayOfWeek() // TUESDAY
 ```
 
-## 5 중위 함수
+## 5 결합 및 비교
 
 `LocalDate` 인스턴스에서 지원하는 중위 함수는 다음과 같습니다:
 
