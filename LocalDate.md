@@ -1,6 +1,6 @@
 `java.time.LocalDate` 클래스는 연도(Year), 월(Month), 일(Day)을 표현하는 불변 클래스입니다.
 
-## 1. instance 생성
+## 1. Instance 생성
 
 `LocalDate` 인스턴스를 생성하는 여러 가지 방법이 있습니다:
 
@@ -133,7 +133,7 @@ val date: LocalDate? = "20240101".toLocalDateOrNull(formatter)
 val date: LocalDate? = "2024-01-01".toLocalDateOrNull(formatter) // null
 ```
 
-## 2 LocalDate to TemporalAmount
+## 2 기간
 
 `LocalDate` 인스턴스는 연도, 월, 일 정보를 가지고 있으므로, `Period` 인스턴스를 만들 수 있습니다.
 
@@ -215,9 +215,11 @@ var date: LocalDate = "2024-01-01".toLocalDate()
 date -= 1.months // 2023-12-01
 ```
 
-## 4 Top Down
+## 4 분해
 
-`LocalDate` 인스턴스를 다른 `java.time.*` 패키지의 하위 개념 인스턴스로 변환하는 확장 함수는 다음과 같습니다:
+`LocalDate`는 연, 월, 일 정보를 포함하고 있습니다. 따라서 다른 `java.time` 클래스로 변환할 수 있습니다.
+
+지원하는 확장 함수는 다음과 같습니다:
 
 - [`LocalDate.toYear(): Year`](#41-localdatetoyear-year)
 - [`LocalDate.toMonth(): Month`](#42-localdatetomonth-month)
@@ -335,9 +337,9 @@ val end: LocalDate = "2024-01-10".toLocalDate()
 val period: Period = start between end // P9D
 ```
 
-## 6 toString
+## 6 포맷
 
-`LocalDate` 인스턴스를 `String`으로 변환하는 확장 함수는 다음과 같습니다:
+`LocalDate` 인스턴스를 `String`으로 포매팅할 때 사용할 수 있는 확장 함수는 다음과 같습니다:
 
 - [`LocalDate.toString(String): String`](#61-localdatetostringstring-string)
 - [`LocalDate.toString(DateTimeFormatter): String`](#62-localdatetostringdatetimeformatter-string)
