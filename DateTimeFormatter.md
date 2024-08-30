@@ -1,53 +1,67 @@
 `java.time.DateTimeFormatter` 클래스는 날짜-시간 객체를 `String`으로 형식화하거나 `String`을 날짜-시간 객체로 파싱하는 데 사용됩니다.
 
-이 페이지에서는 `java-time-extensios`에서 제공하는 `DateTimeFormatter` 클래스의 확장 기능에 대해 설명합니다.
+## 1 instance 생성
 
-## instance 생성
+`DateTimeFormatter` 인스턴스를 생성하는 두 가지 방법이 있습니다:
 
-### String to DateTimeFormatter
+- [1.1 String.toDateTimeFormatter(): DateTimeFormatter](#11-stringtodatetimeformatter-datetimeformatter)
+- [1.2 String.toDateTimeFormatterOrNull(): DateTimeFormatter?](#12-stringtodatetimeformatterornull-datetimeformatter)
 
-`String`을 `DateTimeFormatter`로 변환하려면 `toDateTimeFormatter()` 확장 함수를 사용하십시오.
+### 1.1 String.toDateTimeFormatter(): DateTimeFormatter
+
+주어진 `String`을 `DateTimeFormatter`로 파싱합니다.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.toDateTimeFormatter
 import java.time.format.DateTimeFormatter
 
 val formatter: DateTimeFormatter = "yyyy-MM-dd".toDateTimeFormatter()
-println(formatter) // Value(YearOfEra,4,19,EXCEEDS_PAD)'-'Value(MonthOfYear,2)'-'Value(DayOfMonth,2)
 ```
 
-만약 `String`이 올바른 형식이 아니라면 `IllegalArgumentException`이 발생합니다.
+만약 `String`이 해석할 수 없는 패턴이라면 `IllegalArgumentException`이 발생합니다.
 
-예외를 던지는 대신 `null`을 반환하려면 `toDateTimeFormatterOrNull()` 확장 함수를 사용하십시오.
+```kotlin
+val formatter: DateTimeFormatter = "ABC".toDateTimeFormatter() // throw IllegalArgumentException
+```
+
+### 1.2 String.toDateTimeFormatterOrNull(): DateTimeFormatter?
+
+주어진 `String`을 `DateTimeFormatter`로 파싱합니다. 만약 `String`이 해석할 수 없는 패턴이라면 `null`을 반환합니다.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.toDateTimeFormatterOrNull
 import java.time.format.DateTimeFormatter
 
-val formatter: DateTimeFormatter? = "T".toDateTimeFormatterOrNull()
-println(formatter) // null
+val formatter: DateTimeFormatter? = "yyyy-MM-dd".toDateTimeFormatterOrNull()
 ```
 
-### 싱글톤
-
-`String.toDateTimeFormatter()` 및 `String.toDateTimeFormatterOrNull()` 확장 함수는 일반적으로 널리 알려진 패턴일 경우 동일한 객체를 반환합니다:
-
-- `yyyy`
-- `MM`
-- `yyyy-MM`
-- `MM-dd`
-- `yyyy-MM-dd`
-- `HH:mm:ss`
-- `yyyy-MM-dd'T'HH:mm:ss`
+만약 `String`이 해석할 수 없는 패턴이라면 `null`을 반환합니다.
 
 ```kotlin
-import io.github.harryjhin.java.time.extension.toDateTimeFormatter
-import java.time.format.DateTimeFormatter
-
-val formatter1: DateTimeFormatter = "yyyy-MM-dd".toDateTimeFormatter()
-val formatter2: DateTimeFormatter = "yyyy-MM-dd".toDateTimeFormatter()
-val formatter3: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
-
-println(formatter1 == formatter2) // true
-println(formatter1 == formatter3) // false
+val formatter: DateTimeFormatter? = "ABC".toDateTimeFormatterOrNull() // null
 ```
+
+## 2 싱글톤
+
+[`String.toDateTimeFormatter()`][1] 또는 [`String.toDateTimeFormatterOrNull()`][2]을 사용하여 `DateTimeFormatter` 인스턴스를 생성하면 몇 가지 패턴에 대해서는 동일한 인스턴스를 반환합니다.
+
+패턴에 대한 정보는 [기본 구성][3]에서 찾을 수 있습니다.
+기본 구성을 변경하지 않았다면 다음 패턴은 동일한 `DateTimeFormatter` 인스턴스를 반환합니다:
+
+- `yyyy-MM-dd`
+- `yyyy-MM-dd['T'][ ]HH:mm[:ss][.SSS]`
+- `HH:mm[:ss][.SSS]`
+- `[--]MM-dd`
+- `yyyy-MM-dd['T'][ ]HH:mm[:ss][.SSS]XXX`
+- `HH:mm[:ss][.SSS]XXX`
+- `yyyy`
+- `yyyy-MM`
+- `yyyy-MM-dd['T'][ ]HH:mm[:ss][.SSS]XXX'['VV']'`
+
+만약 기본 구성 중에 없는 패턴을 사용하면 `String.toDateTimeFormatter()` 또는 `String.toDateTimeFormatterOrNull()`을 호출할 때마다 새로운 `DateTimeFormatter` 인스턴스가 생성됩니다.
+
+기본 구성을 변경한 경우 변경한 패턴에 대해서는 동일한 `DateTimeFormatter` 인스턴스를 반환하고, 변경 전 패턴에 대해서는 새로운 `DateTimeFormatter` 인스턴스를 생성합니다.
+
+[1]: #11-stringtodatetimeformatter-datetimeformatter
+[2]: #12-stringtodatetimeformatterornull-datetimeformatter
+[3]: https://github.com/HarryJhin/java-time-extensions/wiki/Configuration
