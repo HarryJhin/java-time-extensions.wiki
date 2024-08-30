@@ -267,11 +267,6 @@ val duration: Duration = offsetDateTime.nanoseconds // PT0.123456789S
 
 ## 3 연산
 
-`OffsetDateTime` 인스턴스에서 지원하는 연산은 다음과 같습니다:
-
-- [OffsetDateTime.plus(TemporalAmount): OffsetDateTime](#31-offsetdatetimeplustemporalamount-offsetdatetime)
-- [OffsetDateTime.minus(TemporalAmount): OffsetDateTime](#32-offsetdatetimeminustemporalamount-offsetdatetime)
-
 ### 3.1 OffsetDateTime.plus(TemporalAmount): OffsetDateTime
 
 `OffsetDateTime` 인스턴스에 `TemporalAmount`를 더합니다.
@@ -368,10 +363,6 @@ val monthDay: MonthDay = offsetDateTime.toMonthDay() // --01-01
 
 ## 5 비교
 
-`OffsetDateTime` 인스턴스에서 지원하는 중위 함수는 다음과 같습니다:
-
-- [OffsetDateTime.between(OffsetDateTime): Duration](#51-offsetdatetimebetweenoffsetdatetime-duration)
-
 ### 5.1 OffsetDateTime.between(OffsetDateTime): Duration
 
 두 `OffsetDateTime` 인스턴스 사이의 시간 간격을 계산하여 `Duration`으로 반환합니다.
@@ -388,9 +379,7 @@ val duration: Duration = start between end // PT24H
 
 ## 6 포맷
 
-`OffsetDateTime` 인스턴스를 `String`으로 변환하는 방법은 다음과 같습니다:
-
-### 5.1 OffsetDateTime.toString(String): String
+### 6.1 OffsetDateTime.toString(String): String
 
 `OffsetDateTime` 인스턴스를 지정한 패턴을 사용하여 `String`으로 변환합니다.
 
@@ -402,7 +391,7 @@ val offsetDateTime: OffsetDateTime = "2024-01-01T00:00:00+09:00".toOffsetDateTim
 val string: String = offsetDateTime.toString("yy-MM-dd'T'HH:mm:ssXXX") // 24-01-01T00:00:00+09:00
 ```
 
-### 5.2 OffsetDateTime.toString(DateTimeFormatter): String
+### 6.2 OffsetDateTime.toString(DateTimeFormatter): String
 
 `OffsetDateTime` 인스턴스를 `DateTimeFormatter`를 사용하여 `String`으로 변환합니다.
 
