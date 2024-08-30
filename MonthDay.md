@@ -1,12 +1,11 @@
 `java.time.MonthDay` 클래스는 월(Month)과 일(Day)을 나타내는 클래스입니다.
 
-이 페이지에서는 `java-time-extensions`에서 제공하는 `MonthDay` 클래스의 확장 기능에 대해 설명합니다.
+## 1 Instance 생성
 
-## instance 생성
+### 1.1 String.toMonthDay(): MonthDay
 
-### String to MonthDay
-
-`String`을 `MonthDay`로 변환하려면 `toMonthDay()` 확장 함수를 사용하십시오.
+주어진 `String`을 `MonthDay`로 파싱합니다.
+`String`은 라이브러리 [기본 구성][1]의 패턴을 따라야 합니다.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.toMonthDay
@@ -16,87 +15,115 @@ val monthDay: MonthDay = "01-01".toMonthDay()
 println(monthDay) // --01-01
 ```
 
-만약 `String`이 올바른 형식이 아니라면 `DateTimeParseException`이 발생합니다.
+`String` 값이 지정한 형식이 아니라면 `DateTimeParseException`이 발생합니다.
 
-예외를 던지는 대신 `null`을 반환하려면 `toMonthDayOrNull()` 확장 함수를 사용하십시오.
+```kotlin
+val monthDay: MonthDay = "01/01".toMonthDay() // DateTimeParseException
+```
+
+### 1.2 String.toMonthDayOrNull(): MonthDay?
+
+주어진 `String`을 `MonthDay`로 파싱하고 예외가 발생하면 `null`을 반환합니다.
+`String`은 라이브러리 [기본 구성][1]의 패턴을 따라야 합니다.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.toMonthDayOrNull
 import java.time.MonthDay
 
-val monthDay: MonthDay? = "01-01-01".toMonthDayOrNull()
-println(monthDay) // null
+val monthDay: MonthDay? = "01-01".toMonthDayOrNull() // --01-01
 ```
 
-만약 `String`이 일반적인 `MM-dd` 형식이 아니라면 `toMonthDay(String)` 또는 `toMonthDay(DateTimeFormatter)` 확장 함수를 사용하십시오.
+`String` 값이 지정한 형식이 아니라면 `null`을 반환합니다.
+
+```kotlin
+val monthDay: MonthDay? = "01/01".toMonthDayOrNull() // null
+```
+
+### 1.3 String.toMonthDay(String): MonthDay
+
+주어진 `String`을 지정한 패턴을 사용하여 `MonthDay`로 파싱합니다.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.toMonthDay
 import java.time.MonthDay
 
-val monthDay: MonthDay = "01/01".toMonthDay("MM/dd")
-println(monthDay) // --01-01
+val monthDay: MonthDay = "01/01".toMonthDay("MM/dd") // --01-01
 ```
 
+패턴이 올바른 형식이 아니라면 `IllegalArgumentException`이 발생합니다.
+
 ```kotlin
+val monthDay: MonthDay = "01/01".toMonthDay("ABC") // throw IllegalArgumentException
+```
+
+`String` 값이 지정한 형식이 아니라면 `DateTimeParseException`이 발생합니다.
+
+```kotlin
+val monthDay: MonthDay = "01-01".toMonthDay("MM/dd") // throw DateTimeParseException
+```
+
+### 1.4 String.toMonthDayOrNull(String): MonthDay?
+
+주어진 `String`을 지정한 패턴을 사용하여 `MonthDay`로 파싱하고 예외가 발생하면 `null`을 반환합니다.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toMonthDayOrNull
+import java.time.MonthDay
+
+val monthDay: MonthDay? = "01/01".toMonthDayOrNull("MM/dd") // --01-01
+```
+
+패턴이 올바른 형식이 아니라면 `null`을 반환합니다.
+
+```kotlin
+val monthDay: MonthDay? = "01/01".toMonthDayOrNull("ABC") // null
+```
+
+`String` 값이 지정한 형식이 아니라면 `null`을 반환합니다.
+
+```kotlin
+val monthDay: MonthDay? = "01-01".toMonthDayOrNull("MM/dd") // null
+```
+
+### 1.5 String.toMonthDay(DateTimeFormatter): MonthDay
+
+주어진 `String`을 지정한 `DateTimeFormatter`를 사용하여 `MonthDay`로 파싱합니다.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toDateTimeFormatter
 import io.github.harryjhin.java.time.extension.toMonthDay
 import java.time.MonthDay
 import java.time.format.DateTimeFormatter
 
-val formatter: DateTimeFormatter = DateTimeFormatter.ofPattern("MM/dd")
-val monthDay: MonthDay = "01/01".toMonthDay(formatter)
-println(monthDay) // --01-01
+val formatter: DateTimeFormatter = "MM/dd".toDateTimeFormatter()
+val monthDay: MonthDay = "01/01".toMonthDay(formatter) // --01-01
 ```
 
-만약 `String`이 지정한 형식과 일치하지 않는 경우 `DateTimeParseException`이 발생합니다.
-
-예외를 던지는 대신 `null`을 반환하려면 `toMonthDayOrNull(String)` 또는 `toMonthDayOrNull(DateTimeFormatter)` 확장 함수를 사용하십시오.
+`String` 값이 지정한 형식이 아니라면 `DateTimeParseException`이 발생합니다.
 
 ```kotlin
-import io.github.harryjhin.java.time.extension.toMonthDayOrNull
-import java.time.MonthDay
-
-val monthDay: MonthDay? = "01/01".toMonthDayOrNull("MM-dd")
-println(monthDay) // null
+val monthDay: MonthDay = "01-01".toMonthDay(formatter) // throw DateTimeParseException
 ```
 
+### 1.6 String.toMonthDayOrNull(DateTimeFormatter): MonthDay?
+
+주어진 `String`을 지정한 `DateTimeFormatter`를 사용하여 `MonthDay`로 파싱하고 예외가 발생하면 `null`을 반환합니다.
+
 ```kotlin
+import io.github.harryjhin.java.time.extension.toDateTimeFormatter
 import io.github.harryjhin.java.time.extension.toMonthDayOrNull
 import java.time.MonthDay
 import java.time.format.DateTimeFormatter
 
-val formatter: DateTimeFormatter = DateTimeFormatter.ofPattern("MM-dd")
-val monthDay: MonthDay? = "01/01".toMonthDayOrNull(formatter)
-println(monthDay) // null
+val formatter: DateTimeFormatter = "MM/dd".toDateTimeFormatter()
+val monthDay: MonthDay? = "01/01".toMonthDayOrNull(formatter) // --01-01
 ```
 
-## 연산
+## 2 기간
 
-`MonthDay` 인스턴스에 대해 다음 연산을 수행할 수 있습니다:
+### 2.1 MonthDay.months: Period
 
-- `+`
-- `-`
-
-위 연산을 수행하기 위해 `TemporalAmount` 인스턴스가 필요하며, `MonthDay` 인스턴스를 `Period`로 변환할 수 있습니다.
-
-### MonthDay to Period
-
-`MonthDay` 인스턴스를 `Period`로 변환할 수 있습니다.
-
-#### MonthDay.days 확장 프로퍼티
-
-```kotlin
-import io.github.harryjhin.java.time.extension.toMonthDay
-import io.github.harryjhin.java.time.extension.days
-import java.time.MonthDay
-import java.time.Period
-
-val monthDay: MonthDay = "01-01".toMonthDay()
-val period: Period = monthDay.days
-println(period) // P1D
-```
-
-#### MonthDay.months 확장 프로퍼티
+`MonthDay` 인스턴스에서 월(`month`) 정보를 `Period`로 가져옵니다.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.toMonthDay
@@ -105,13 +132,12 @@ import java.time.MonthDay
 import java.time.Period
 
 val monthDay: MonthDay = "01-01".toMonthDay()
-val period: Period = monthDay.months
-println(period) // P1M
+val period: Period = monthDay.months // P1M
 ```
 
-### plus
+### 2.2 MonthDay.days: Period
 
-`MonthDay` 인스턴스에 `Period`를 더하면 `MonthDay`가 반환됩니다.
+`MonthDay` 인스턴스에서 일(`day`) 정보를 `Period`로 가져옵니다.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.toMonthDay
@@ -120,34 +146,42 @@ import java.time.MonthDay
 import java.time.Period
 
 val monthDay: MonthDay = "01-01".toMonthDay()
-
-val period: Period = 1.days
-
-println(monthDay + period) // --01-02
+val period: Period = monthDay.days // P1D
 ```
 
-### minus
+## 3 연산
 
-`MonthDay` 인스턴스에서 `Period`를 빼면 `MonthDay`가 반환됩니다.
+### 3.1 MonthDay.plus(TemporalAmount): MonthDay
+
+`MonthDay` 인스턴스에 `Period`를 더합니다.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.toMonthDay
 import io.github.harryjhin.java.time.extension.days
+import java.time.MonthDay
 
-val monthDay: MonthDay = "01-02".toMonthDay()
-
-val period: Period = 1.days
-
-println(monthDay - period) // --01-01
+var monthDay: MonthDay = "01-02".toMonthDay()
+monthDay += 1.days // --01-03
 ```
 
-## 중위 연산자 at
+### 3.2 MonthDay.minus(TemporalAmount): MonthDay
 
-`MonthDay` 인스턴스를 `at` 연산자를 사용하여 다른 java.time 클래스로 변환할 수 있습니다.
+`MonthDay` 인스턴스에서 `Period`를 뺍니다.
 
-### MonthDay at Year = `LocalDate`
+```kotlin
+import io.github.harryjhin.java.time.extension.toMonthDay
+import io.github.harryjhin.java.time.extension.days
+import java.time.MonthDay
 
-`MonthDay`와 `Year`를 `LocalDate`로 변환하려면 `at` 연산자를 사용하십시오.
+var monthDay: MonthDay = "01-02".toMonthDay()
+monthDay -= 1.days // --01-01
+```
+
+## 4 결합
+
+### 4.1 MonthDay.at(Year): LocalDate
+
+`MonthDay`와 `Year`를 결합하여 `LocalDate` 인스턴스를 생성합니다.
 
 ```kotlin
 import io.github.harryjhin.java.time.extension.at
@@ -158,27 +192,62 @@ import java.time.Year
 import java.time.LocalDate
 
 val monthDay: MonthDay = "01-01".toMonthDay()
-
 val year: Year = 2024.toYear()
-
-val date: LocalDate = monthDay at year
-
-println(date) // 2024-01-01
+val date: LocalDate = monthDay at year // 2024-01-01
 ```
 
-### MonthDay at year = `LocalDate`
+## 5 비교
 
-`MonthDay`와 `year`를 `LocalDate`로 변환하려면 `at` 연산자를 사용하십시오.
+### 5.1 MonthDay.between(MonthDay): Period
+
+두 `MonthDay` 인스턴스 사이의 날짜 간격을 계산하여 `Period`로 반환합니다.
 
 ```kotlin
-import io.github.harryjhin.java.time.extension.at
+import io.github.harryjhin.java.time.extension.between
 import io.github.harryjhin.java.time.extension.toMonthDay
 import java.time.MonthDay
-import java.time.LocalDate
+import java.time.Period
+
+val start: MonthDay = "01-01".toMonthDay()
+val end: MonthDay = "02-01".toMonthDay()
+val period: Period = start between end // P1M
+```
+
+## 6 포맷
+
+### 6.1 MonthDay.toString(String): String
+
+`MonthDay` 인스턴스를 지정한 패턴을 사용하여 `String`으로 포매팅합니다.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toString
+import io.github.harryjhin.java.time.extension.toMonthDay
+import java.time.MonthDay
 
 val monthDay: MonthDay = "01-01".toMonthDay()
-
-val date: LocalDate = monthDay at 2024
-
-println(date) // 2024-01-01
+val string: String = monthDay.toString("MM/dd") // 01/01
 ```
+
+패턴이 올바른 형식이 아니라면 `IllegalArgumentException`이 발생합니다.
+
+```kotlin
+val string: String = monthDay.toString("ABC") // throw IllegalArgumentException
+```
+
+### 6.2 MonthDay.toString(DateTimeFormatter): String
+
+`MonthDay` 인스턴스를 `DateTimeFormatter`를 사용하여 `String`으로 포매팅합니다.
+
+```kotlin
+import io.github.harryjhin.java.time.extension.toDateTimeFormatter
+import io.github.harryjhin.java.time.extension.toString
+import io.github.harryjhin.java.time.extension.toMonthDay
+import java.time.MonthDay
+import java.time.format.DateTimeFormatter
+
+val formatter: DateTimeFormatter = "MM/dd".toDateTimeFormatter()
+val monthDay: MonthDay = "01-01".toMonthDay()
+val string: String = monthDay.toString(formatter) // 01/01
+```
+
+[1]: https://github.com/HarryJhin/java-time-extensions/wiki/Configuration#patternoffset-date-time
